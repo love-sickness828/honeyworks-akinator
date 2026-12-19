@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7c5d9">
+  <meta name="description" content="HoneyWorksの曲を質問で当てるファンメイドゲーム">
+  <title>HoneyWorks Music Akinator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="トップページ">
+      <span class="brand-mark">┗|∵|┓</span>
+      <span>HoneyWorks <b>Music Akinator</b></span>
+    </a>
+    <span class="header-note">あなたの思い浮かべた曲を当てます</span>
+  </header>
+
+  <main class="page">
+    <section class="hero" id="start-screen">
+      <div class="hero-copy">
+        <p class="eyebrow">HONEYWORKS FAN-MADE GAME</p>
+        <h1>思い浮かべた曲、<br><span>当ててみせます。</span></h1>
+        <p class="lead">いくつかの質問に答えるだけ。<br>あなたが選んだHoneyWorksの曲を予想します。</p>
+        <button class="primary-button" id="start-button" type="button">ゲームスタート <span>→</span></button>
+        <p class="small-note" id="data-status">曲データを読み込んでいます…</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="music-note note-one">♫</div><div class="music-note note-two">♪</div>
+        <div class="art-card"><span>┗|∵|┓</span><strong>HoneyWorks</strong><small>Which song?</small></div>
+        <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+      </div>
+    </section>
+
+    <section class="game-panel hidden" id="game-screen" aria-live="polite">
+      <div class="progress-row">
+        <span id="question-count">QUESTION 01</span>
+        <span id="remaining-count">候補 0 曲</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <p class="question-kicker">QUESTION</p>
+      <h2 id="question-text">質問を準備しています…</h2>
+      <div class="answer-grid" id="answer-grid">
+        <button class="answer-button" data-answer="yes">はい</button>
+        <button class="answer-button" data-answer="no">いいえ</button>
+        <button class="answer-button" data-answer="unknown">わからない</button>
+        <button class="answer-button" data-answer="unsure">どちらともいえない</button>
+      </div>
+      <div class="game-footer">
+        <button class="text-button" id="back-button" type="button">← 前の質問に戻る</button>
+        <button class="text-button" id="quit-button" type="button">最初に戻る</button>
+      </div>
+    </section>
+
+    <section class="result-panel hidden" id="result-screen" aria-live="polite">
+      <p class="eyebrow">MY GUESS</p>
+      <h2 id="result-heading">あなたの曲はこれ？</h2>
+      <div class="result-art" id="result-art"><span>♫</span></div>
+      <p class="result-label">予想した曲</p>
+      <h3 id="result-title"></h3>
+      <p class="result-artist" id="result-artist"></p>
+      <p class="match-text" id="match-text"></p>
+      <div class="result-actions">
+        <button class="primary-button" id="correct-button" type="button">正解！</button>
+        <button class="secondary-button" id="wrong-button" type="button">違う！次の曲へ</button>
+      </div>
+      <p class="small-note" id="guess-count"></p>
+      <button class="text-button restart-button" id="restart-button" type="button">もう一度遊ぶ</button>
+    </section>
+
+    <section class="empty-panel hidden" id="empty-screen">
+      <div class="empty-icon">♪</div>
+      <h2>曲データがまだありません</h2>
+      <p>管理用Excelに曲を登録し、CSV形式で保存して<br><code>data/songs.csv</code> を更新してください。</p>
+      <button class="secondary-button" id="empty-retry" type="button">もう一度読み込む</button>
+    </section>
+  </main>
+
+  <footer>Unofficial fan-made project. Not affiliated with HoneyWorks.</footer>
+</body>
+</html>
